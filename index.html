@@ -218,7 +218,8 @@
   </div>
 
   <div class="toggle-bar">
-    <button class="toggle-btn active" id="btn-stage" onclick="switchModel('stage')">3D Ground Stage (Lawn &amp; Arch)</button>
+    <button class="toggle-btn active" id="btn-stage" onclick="switchModel('stage')">True-3D Wedding Stage (Lawn &amp; Arch)</button>
+    <button class="toggle-btn" id="btn-solo" onclick="switchModel('solo')">3D Couple Sculpture (360&deg;)</button>
     <button class="toggle-btn" id="btn-card" onclick="switchModel('card')">Save the Date Card Pop-Out</button>
     <button class="toggle-btn" id="btn-photo" onclick="switchModel('photo')">Garden Photo 2.5D Frame</button>
   </div>
@@ -226,7 +227,7 @@
   <div class="viewer-card">
     <model-viewer
       id="ar-viewer"
-      src="output/vandan_riddhi_stage_particles.glb"
+      src="output/vandan_riddhi_stage_particles.glb?v=tripo1"
       ar
       ar-modes="webxr scene-viewer quick-look"
       camera-controls
@@ -295,9 +296,10 @@
   </div>
 
   <div class="asset-downloads">
-    <a href="output/vandan_riddhi_stage_particles.glb" download>⬇ Download 3D Stage GLB</a>
+    <a href="output/vandan_riddhi_stage_particles.glb" download>⬇ Download True-3D Stage GLB</a>
+    <a href="output/vandan_riddhi_tripo_solo.glb" download>⬇ Download 3D Couple GLB</a>
+    <a href="output/card_front.jpg" download>⬇ Download Card Front (29.1.2027)</a>
     <a href="output/vandan_riddhi_card_back_final.png" download>⬇ Download Printable Card Back (High-Res QR)</a>
-    <a href="output/vandan_riddhi_card_back_with_qr.png" download>⬇ Download Card Back (Original)</a>
   </div>
 
   <footer>
@@ -308,6 +310,7 @@
   <script>
     const viewer = document.getElementById('ar-viewer');
     const btnStage = document.getElementById('btn-stage');
+    const btnSolo  = document.getElementById('btn-solo');
     const btnCard  = document.getElementById('btn-card');
     const btnPhoto = document.getElementById('btn-photo');
     const calloutTitle = document.getElementById('callout-title');
@@ -336,14 +339,21 @@
 
     // ── Model switcher ───────────────────────────────────────────────────────
     function switchModel(type) {
-      [btnStage, btnCard, btnPhoto].forEach(b => b.classList.remove('active'));
+      [btnStage, btnSolo, btnCard, btnPhoto].forEach(b => b.classList.remove('active'));
       if (type === 'stage') {
-        viewer.src = 'output/vandan_riddhi_stage_particles.glb';
+        viewer.src = 'output/vandan_riddhi_stage_particles.glb?v=tripo1';
         viewer.cameraOrbit = '25deg 75deg 2.6m';
         btnStage.classList.add('active');
-        calloutTitle.textContent = '3D Garden Stage — 30 Blush Rose Petals & 20 Gold Fairy Sparkles';
-        calloutDesc.textContent = 'Vandan & Riddhi stand on a lush green lawn with a champagne-gold rim, surrounded by magically drifting blush petals and twinkling golden fairy dust orbiting the floral arch.';
+        calloutTitle.textContent = 'True-3D Wedding Stage — 3D Couple Sculpture, Blush Petals & Gold Sparkles';
+        calloutDesc.textContent = 'Full 360° 3D sculpture of Vandan & Riddhi standing on an emerald lawn with champagne-gold plaque (29.1.2027), frosted glass arch, drifting blush petals, and twinkling fairy dust.';
         document.querySelector('.feature-callout .icon').textContent = '🌸';
+      } else if (type === 'solo') {
+        viewer.src = 'output/vandan_riddhi_tripo_solo.glb?v=tripo1';
+        viewer.cameraOrbit = '20deg 80deg 1.8m';
+        btnSolo.classList.add('active');
+        calloutTitle.textContent = '3D Couple Sculpture (Full 360° Spin)';
+        calloutDesc.textContent = 'Standalone 360° sculpted 3D model of Vandan & Riddhi optimized for crystal-clear mobile AR.';
+        document.querySelector('.feature-callout .icon').textContent = '💑';
       } else if (type === 'card') {
         viewer.src = 'output/vandan_riddhi_card_3D_AR.glb';
         viewer.cameraOrbit = '0deg 85deg 2.2m';
